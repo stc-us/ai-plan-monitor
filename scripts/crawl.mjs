@@ -11,8 +11,16 @@
 //   - Google AI (one.google.com/ai) is ALWAYS unknown: the Black Friday
 //     annual offer requires a signed-in account, so it must be checked
 //     manually. This script never scrapes or guesses it.
-// This script NEVER writes to data/prices.json. Updating the baseline
-// stays a separate, confirmed step (see README.md / scripts/check.mjs).
+//   - changed = a baseline token is missing AND a candidate replacement
+//     amount was found near the plan name. Candidates are recorded in a
+//     structured `proposed` field for the daily agent to verify on the
+//     live page before applying — a candidate is a proposal, never a
+//     confirmed price.
+// This script NEVER writes to data/prices.json. Applying a verified
+// change (update prices.json, set meta.last_checked, push to GitHub via
+// the GitHub connector, verify the live site) is the daily agent's job
+// (see the ai-plan-monitor-daily cron), after it confirms the change
+// on the provider's own page.
 //
 // Usage: node scripts/crawl.mjs [--out <path>] [--provider <name>]
 
@@ -139,6 +147,7 @@ async function checkProvider(p, checkedAt) {
     bytes: 0,
     expected: [],
     found_amounts: [],
+    proposed: [],
     evidence: "",
   };
 
@@ -193,11 +202,13 @@ async function checkProvider(p, checkedAt) {
   // plan name before calling it a change; otherwise it is unknown
   // (most pricing pages are JS-rendered, so absence proves nothing).
   const candidates = [];
+  const proposed = [];
   for (const exp of missing) {
-    for (const amt of amountsNear(text, exp.keyword)) {
-      if (!hasToken(amt + " ", exp.token)) candidates.push(`${exp.label}: ${amt} near "${exp.keyword}"`);
-    }
+    const amounts = [...new Set(amountsNear(text, exp.keyword).filter(a => !hasToken(a + " ", exp.token)))];
+    for (const amt of amounts) candidates.push(`${exp.label}: ${amt} near "${exp.keyword}"`);
+    if (amounts.length > 0) proposed.push({ label: exp.label, old_token: exp.token, keyword: exp.keyword, candidates: amounts });
   }
+  result.proposed = proposed;
   if (candidates.length > 0) {
     result.status = "changed";
     result.evidence = `Baseline token(s) missing: ${missing.map(e => `${e.label} ${e.token}`).join(", ")}. Candidate replacement amounts found nearby: ${[...new Set(candidates)].join("; ")}. Verify on the page before updating the baseline.`;
