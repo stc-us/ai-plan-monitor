@@ -1,0 +1,68 @@
+---
+# Daily AI plan price refresh — runs the price crawler, applies only
+# high-confidence verified price changes to data/prices.json, and pushes
+# to main. GitHub Pages redeploys automatically on push to main, so the
+# live site at https://stc-us.github.io/ai-plan-monitor/ stays fresh
+# with no agent run needed.
+#
+# What it can and cannot do:
+#  - It CAN update US list prices the crawler can read on the provider's
+#    own page (Workspace, Claude, and others when their pages are
+#    parseable). scripts/apply-update.mjs only applies a change when the
+#    crawler found exactly ONE candidate replacement amount — ambiguous
+#    or unmapped prices are skipped and logged, never guessed.
+#  - It CANNOT update Google AI (signed-in only, always manual), country
+#    prices (App Store only), or prices on JS-rendered pages the crawler
+#    cannot read — those stay "unknown" and are re-checked the next day.
+#  - It never touches anything except data/prices.json.
+#
+# Public repo, so Actions minutes are free. Scheduled runs pause if a
+# repo goes 60 days without activity — this repo is checked daily, so
+# that does not apply.
+
+name: Daily price refresh
+
+on:
+  schedule:
+    # 16:30 UTC daily = 08:30 PST / 00:30 CST next day
+    - cron: "30 16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run price crawler
+        run: node scripts/crawl.mjs
+
+      - name: Apply verified changes only
+        run: node scripts/apply-update.mjs
+
+      - name: Commit and push if prices changed
+        run: |
+          git config user.name "ai-plan-monitor-bot"
+          git config user.email "actions@github.com"
+          git add data/prices.json
+          git diff --cached --quiet || git commit -m "Auto-refresh: verified US price change $(date -u +%F)"
+          git push
+
+      - name: Keep crawl reports for audit
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crawl-report-${{ github.run_number }}
+          path: |
+            scripts/crawl-report.json
+            scripts/apply-report.json
+          retention-days: 30
