@@ -49,12 +49,12 @@ jobs:
       - name: Apply verified changes only
         run: node scripts/apply-update.mjs
 
-      - name: Commit and push if prices changed
+      - name: Commit and push if prices or check date changed
         run: |
           git config user.name "ai-plan-monitor-bot"
           git config user.email "actions@github.com"
           git add data/prices.json
-          git diff --cached --quiet || git commit -m "Auto-refresh: verified US price change $(date -u +%F)"
+          git diff --cached --quiet || git commit -m "Auto-refresh: daily price check $(date -u +%F)"
           git push
 
       - name: Keep crawl reports for audit
