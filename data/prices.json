@@ -34,7 +34,7 @@
       {
         "country": "United States",
         "local": "$8",
-        "usd": 8.0
+        "usd": 8
       }
     ],
     "chatgpt_plus_monthly": [
@@ -143,7 +143,7 @@
       {
         "country": "United States",
         "local": "$20.00",
-        "usd": 20.0
+        "usd": 20
       }
     ],
     "google_ai_plus_monthly": [
@@ -349,7 +349,7 @@
   ],
   "meta": {
     "currency_note": "Local prices are list prices as of 23-24 Nov 2026. USD figures are tracker conversions on those dates and drift with FX; local-currency amounts are the stable facts.",
-    "last_checked": "2026-11-24",
+    "last_checked": "2026-12-14",
     "rules": "Price follows account/payment country, not IP. A foreign Visa does not unlock another country's price. VPN + mismatched billing risks suspension. Do not present a coupon-site claim as live without verifying on the provider's own page.",
     "site": "AI Plan Price Monitor",
     "sources": {
