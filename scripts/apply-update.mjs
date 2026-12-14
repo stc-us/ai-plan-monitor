@@ -13,8 +13,12 @@
 //    Perplexity Max) are never auto-updated.
 //  - Google AI is never in a crawl report as "changed" (always unknown),
 //    so it can never be auto-updated here.
-//  - It writes prices.json only when at least one price actually changed,
-//    and then sets meta.last_checked to today's UTC date.
+//  - It writes prices.json when at least one price actually changed, or
+//    when meta.last_checked needs stamping: every crawl that actually
+//    checked at least one provider (status changed/unchanged) stamps
+//    meta.last_checked to today's UTC date, so the site shows when the
+//    checker last ran even when no price moved. A crawl where every
+//    provider came back unknown does not stamp — nothing was verified.
 //
 // Usage: node scripts/apply-update.mjs [--report <path>] [--prices <path>]
 //   Defaults: scripts/crawl-report.json and data/prices.json.
@@ -100,10 +104,12 @@ function main() {
     }
   }
 
-  const summary = { checked_at: report.checked_at, applied, skipped, wrote_prices: false, last_checked: prices.meta?.last_checked || null };
-  if (applied.length > 0) {
+  const checkedAny = (report.providers || []).some(p => p.status === "changed" || p.status === "unchanged");
+  const summary = { checked_at: report.checked_at, applied, skipped, wrote_prices: false, stamped_last_checked: false, last_checked: prices.meta?.last_checked || null };
+  if (applied.length > 0 || (checkedAny && prices.meta?.last_checked !== today)) {
     prices.meta.last_checked = today;
     summary.last_checked = today;
+    summary.stamped_last_checked = checkedAny;
     summary.wrote_prices = true;
     writeFileSync(pricesPath, JSON.stringify(prices, null, 2) + "\n");
   }
@@ -111,7 +117,8 @@ function main() {
   console.log(`Apply-update: ${applied.length} price(s) applied, ${skipped.length} skipped.`);
   for (const a of applied) console.log(`  APPLIED ${a.provider} ${a.plan}: ${a.old_us_price} -> ${a.new_us_price}`);
   for (const s of skipped) console.log(`  SKIPPED ${s.provider} ${s.label}: ${s.reason}`);
-  if (!applied.length) console.log("  No change to data/prices.json.");
+  if (!applied.length && summary.wrote_prices) console.log(`  No price change; stamped last_checked=${today}.`);
+  if (!summary.wrote_prices) console.log("  No change to data/prices.json.");
   console.log(`Full report: ${outPath}`);
 }
 
