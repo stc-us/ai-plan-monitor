@@ -70,7 +70,9 @@
     "codex": "Codex",
     "gemini": "Gemini",
     "source": "来源",
-    "visit": "访问官网"
+    "visit": "访问官网",
+    "per_month": "/月",
+    "per_year": "/年"
   },
   "lang": "zh",
   "meta": {
@@ -152,7 +154,8 @@
     "cheapest": "各档位最便宜的国家",
     "deals": "正在进行的优惠与折扣",
     "how": "监控方式",
-    "plans": "各套餐包含内容"
+    "plans": "各套餐包含内容",
+    "appstore_cheapest": "各套餐 App Store 最低价地区（每日自动更新）"
   },
   "sources_label": "来源：",
   "status": {
@@ -170,6 +173,10 @@
     "notes": "备注 / Gemini 权限",
     "plan": "套餐",
     "us_price": "美国价格",
-    "usd": "≈ 美元"
-  }
+    "usd": "≈ 美元",
+    "region": "最低价地区",
+    "local_price": "当地价格",
+    "regions_checked": "地区数"
+  },
+  "appstore_note": "App Store 内购价格，数据来自 appstoreprice.org，{date} 检查。这是 Apple 商店价格，不是网页价格——购买需要该地区的 Apple ID 和付款方式。美元为每日汇率折算参考，当地价格才是稳定事实。"
 }

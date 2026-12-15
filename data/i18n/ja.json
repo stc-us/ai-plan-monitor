@@ -70,7 +70,9 @@
     "codex": "Codex",
     "gemini": "Gemini",
     "source": "出典",
-    "visit": "公式ページを開く"
+    "visit": "公式ページを開く",
+    "per_month": "/月",
+    "per_year": "/年"
   },
   "lang": "ja",
   "meta": {
@@ -152,7 +154,8 @@
     "cheapest": "プラン別 最安の国",
     "deals": "実施中のセール＆クーポン",
     "how": "監視の仕組み",
-    "plans": "プラン内容"
+    "plans": "プラン内容",
+    "appstore_cheapest": "プラン別 App Store 最安地域（毎日自動更新）"
   },
   "sources_label": "出典：",
   "status": {
@@ -170,6 +173,10 @@
     "notes": "備考 / Geminiの利用範囲",
     "plan": "プラン",
     "us_price": "米国価格",
-    "usd": "≈ 米ドル"
-  }
+    "usd": "≈ 米ドル",
+    "region": "最安地域",
+    "local_price": "現地価格",
+    "regions_checked": "地域数"
+  },
+  "appstore_note": "appstoreprice.org 経由の App Store アプリ内価格、{date} 確認。Web 価格ではなく Apple ストア価格です。購入にはその地域の Apple ID と支払い方法が必要です。USD は日次為替の参考値で、現地価格が安定した事実です。"
 }

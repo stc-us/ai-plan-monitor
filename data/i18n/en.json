@@ -70,7 +70,9 @@
     "codex": "Codex",
     "gemini": "Gemini",
     "source": "Source",
-    "visit": "Visit official page"
+    "visit": "Visit official page",
+    "per_month": "/mo",
+    "per_year": "/yr"
   },
   "lang": "en",
   "meta": {
@@ -152,7 +154,8 @@
     "cheapest": "Cheapest country by tier",
     "deals": "Deals & coupons — live now",
     "how": "How monitoring works",
-    "plans": "Plans — what you get"
+    "plans": "Plans — what you get",
+    "appstore_cheapest": "App Store cheapest region by plan (auto-updated daily)"
   },
   "sources_label": "Sources:",
   "status": {
@@ -170,6 +173,10 @@
     "notes": "Notes / Gemini access",
     "plan": "Plan",
     "us_price": "US price",
-    "usd": "≈ USD"
-  }
+    "usd": "≈ USD",
+    "region": "Cheapest region",
+    "local_price": "Local price",
+    "regions_checked": "Regions"
+  },
+  "appstore_note": "App Store in-app prices via appstoreprice.org, checked {date}. These are Apple storefront prices, not web prices — buying needs an Apple ID and payment method from that region. USD is a daily-FX reference; the local price is the stable fact."
 }

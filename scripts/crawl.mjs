@@ -16,6 +16,10 @@
 //     structured `proposed` field for the daily agent to verify on the
 //     live page before applying — a candidate is a proposal, never a
 //     confirmed price.
+// Full runs also fetch the App Store cheapest-region feed
+// (scripts/appstore-cheapest.mjs) into report.appstore_cheapest;
+// apply-update.mjs merges it into prices.json's appstore_cheapest
+// section. Those are Apple in-app prices, never web prices.
 // This script NEVER writes to data/prices.json. Applying a verified
 // change (update prices.json, set meta.last_checked, push to GitHub via
 // the GitHub connector, verify the live site) is the daily agent's job
@@ -27,6 +31,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { fetchAppStoreCheapest } from "./appstore-cheapest.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const BASELINE_PATH = join(ROOT, "data/prices.json");
@@ -251,12 +256,28 @@ async function main() {
     console.log(`    ${r.evidence}`);
   }
 
+  // App Store cheapest-region feed (appstoreprice.org summaries).
+  // Full runs only; fail-soft — an error here never fails the crawl,
+  // and apply-update.mjs keeps previous values for missing plans.
+  let appstoreCheapest = null;
+  if (!only) {
+    try {
+      appstoreCheapest = await fetchAppStoreCheapest();
+      const n = Object.keys(appstoreCheapest.plans).length;
+      console.log(`[i] appstore_cheapest — ${n} plan(s) from appstoreprice.org, ${appstoreCheapest.errors.length} error(s).`);
+      for (const e of appstoreCheapest.errors) console.log(`    ERROR ${e.app}: ${e.error}`);
+    } catch (e) {
+      console.log(`[?] appstore_cheapest — fetch failed: ${e.message}`);
+      appstoreCheapest = { checked_at: checkedAt, source: "appstoreprice.org", plans: {}, errors: [{ app: "all", error: e.message }], unmapped: [] };
+    }
+  }
+
   const summary = {
     changed: results.filter(r => r.status === "changed").map(r => r.provider),
     unchanged: results.filter(r => r.status === "unchanged").map(r => r.provider),
     unknown: results.filter(r => r.status === "unknown").map(r => r.provider),
   };
-  const report = { checked_at: checkedAt, baseline_last_checked: baseline.meta?.last_checked, summary, providers: results };
+  const report = { checked_at: checkedAt, baseline_last_checked: baseline.meta?.last_checked, summary, providers: results, appstore_cheapest: appstoreCheapest };
   writeFileSync(outPath, JSON.stringify(report, null, 2) + "\n");
   console.log("");
   console.log(`Summary: ${summary.changed.length} changed, ${summary.unchanged.length} unchanged, ${summary.unknown.length} unknown.`);

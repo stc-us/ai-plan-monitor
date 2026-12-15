@@ -70,7 +70,9 @@
     "codex": "Codex",
     "gemini": "Gemini",
     "source": "Fuente",
-    "visit": "Visitar la página oficial"
+    "visit": "Visitar la página oficial",
+    "per_month": "/mes",
+    "per_year": "/año"
   },
   "lang": "es",
   "meta": {
@@ -152,7 +154,8 @@
     "cheapest": "País más barato por nivel",
     "deals": "Ofertas y cupones activos",
     "how": "Cómo funciona el monitoreo",
-    "plans": "Planes: qué incluye cada uno"
+    "plans": "Planes: qué incluye cada uno",
+    "appstore_cheapest": "Región más barata en App Store por plan (actualizado a diario)"
   },
   "sources_label": "Fuentes:",
   "status": {
@@ -170,6 +173,10 @@
     "notes": "Notas / acceso a Gemini",
     "plan": "Plan",
     "us_price": "Precio en EE. UU.",
-    "usd": "≈ USD"
-  }
+    "usd": "≈ USD",
+    "region": "Región más barata",
+    "local_price": "Precio local",
+    "regions_checked": "Regiones"
+  },
+  "appstore_note": "Precios dentro de la app vía appstoreprice.org, comprobados el {date}. Son precios de la tienda de Apple, no precios web: comprar requiere un Apple ID y un método de pago de esa región. El USD es una referencia con tipo de cambio diario; el precio local es el dato estable."
 }

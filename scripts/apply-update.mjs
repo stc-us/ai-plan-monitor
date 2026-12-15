@@ -104,9 +104,48 @@ function main() {
     }
   }
 
+  // App Store cheapest-region feed: merge report.appstore_cheapest
+  // into prices.appstore_cheapest. This section is source-labelled
+  // Apple in-app prices, kept apart from web prices and the manual
+  // country tables. A cheapest-country or local-price change is
+  // recorded in summary.appstore_changes for the weekly report to
+  // verify; USD-only FX drift updates silently. Plans missing from
+  // the feed (fetch error) keep their previous values.
+  const appstoreChanges = [];
+  let appstoreDirty = false;
+  const feed = report.appstore_cheapest;
+  if (feed && feed.plans && Object.keys(feed.plans).length > 0) {
+    const prevSection = prices.appstore_cheapest || {};
+    const prevPlans = prevSection.plans || {};
+    const nextPlans = { ...prevPlans };
+    for (const [key, incoming] of Object.entries(feed.plans)) {
+      const prev = prevPlans[key];
+      if (!prev || prev.country_code !== incoming.country_code || prev.local !== incoming.local) {
+        appstoreChanges.push({
+          key,
+          plan: incoming.plan,
+          period: incoming.period,
+          old: prev ? { country: prev.country, local: prev.local, usd: prev.usd } : null,
+          new: { country: incoming.country, local: incoming.local, usd: incoming.usd },
+          source_url: incoming.source_url,
+        });
+        appstoreDirty = true;
+      } else if (prev.usd !== incoming.usd || prev.regions !== incoming.regions) {
+        appstoreDirty = true; // FX/coverage refresh, not a price change
+      }
+      nextPlans[key] = incoming;
+    }
+    prices.appstore_cheapest = {
+      checked_at: feed.checked_at,
+      source: feed.source,
+      source_note: feed.source_note,
+      plans: nextPlans,
+    };
+  }
+
   const checkedAny = (report.providers || []).some(p => p.status === "changed" || p.status === "unchanged");
-  const summary = { checked_at: report.checked_at, applied, skipped, wrote_prices: false, stamped_last_checked: false, last_checked: prices.meta?.last_checked || null };
-  if (applied.length > 0 || (checkedAny && prices.meta?.last_checked !== today)) {
+  const summary = { checked_at: report.checked_at, applied, skipped, appstore_changes: appstoreChanges, appstore_errors: feed?.errors || [], wrote_prices: false, stamped_last_checked: false, last_checked: prices.meta?.last_checked || null };
+  if (applied.length > 0 || appstoreChanges.length > 0 || (checkedAny && prices.meta?.last_checked !== today)) {
     prices.meta.last_checked = today;
     summary.last_checked = today;
     summary.stamped_last_checked = checkedAny;
@@ -114,7 +153,8 @@ function main() {
     writeFileSync(pricesPath, JSON.stringify(prices, null, 2) + "\n");
   }
   writeFileSync(outPath, JSON.stringify(summary, null, 2) + "\n");
-  console.log(`Apply-update: ${applied.length} price(s) applied, ${skipped.length} skipped.`);
+  console.log(`Apply-update: ${applied.length} price(s) applied, ${skipped.length} skipped, ${appstoreChanges.length} App Store cheapest change(s).`);
+  for (const c of appstoreChanges) console.log(`  APPSTORE ${c.key}: ${c.old ? `${c.old.country} ${c.old.local}` : "(new)"} -> ${c.new.country} ${c.new.local} (~$${c.new.usd})`);
   for (const a of applied) console.log(`  APPLIED ${a.provider} ${a.plan}: ${a.old_us_price} -> ${a.new_us_price}`);
   for (const s of skipped) console.log(`  SKIPPED ${s.provider} ${s.label}: ${s.reason}`);
   if (!applied.length && summary.wrote_prices) console.log(`  No price change; stamped last_checked=${today}.`);

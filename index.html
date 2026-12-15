@@ -61,6 +61,12 @@ footer{max-width:1100px;margin:auto;padding:0 20px 32px;color:var(--muted);font-
 <p class="muted" data-i18n="currency_note">Monthly App Store prices unless noted as web. USD conversions from 23–24 Nov 2026; local-currency amounts are the stable facts.</p>
 </section>
 
+<section id="appstoreSection" hidden>
+<h2 data-i18n="sections.appstore_cheapest">App Store cheapest region by plan (auto-updated daily)</h2>
+<table><thead><tr><th data-i18n="table.plan">Plan</th><th data-i18n="table.region">Cheapest region</th><th data-i18n="table.local_price">Local price</th><th data-i18n="table.usd">≈ USD</th><th data-i18n="table.regions_checked">Regions</th></tr></thead><tbody id="appstoreRows"></tbody></table>
+<p class="muted" id="appstoreNote"></p>
+</section>
+
 <section>
 <h2 data-i18n="sections.plans">Plans — what you get</h2>
 <div id="plans"></div>
@@ -176,7 +182,22 @@ function renderCountries() {
     return `<tr><td><strong>${esc(r.country)}</strong></td><td>${esc(r.local)}</td><td>$${r.usd.toFixed(2)}</td><td>${flag ? `<span class="flag">${esc(flag)}</span>` : ""}</td></tr>`;
   }).join("") || `<tr><td colspan="4">${esc(t("table.no_match"))}</td></tr>`;
 }
-function renderAll() { renderDeals(); renderPlans(); renderCountries(); }
+const APPSTORE_ORDER = ["chatgpt_go_monthly","chatgpt_plus_monthly","chatgpt_plus_yearly","chatgpt_pro100_monthly","chatgpt_pro200_monthly","chatgpt_pro500_monthly","claude_pro_monthly","claude_pro_yearly","claude_max_monthly","claude_ultra_monthly","google_ai_plus_monthly","google_ai_plus_yearly","google_ai_pro_monthly","google_ai_pro_yearly","google_ai_ultra_monthly","perplexity_pro_monthly","perplexity_pro_yearly","perplexity_max_monthly"];
+function renderAppStore() {
+  const section = document.getElementById("appstoreSection");
+  const feed = DATA.appstore_cheapest;
+  if (!feed || !feed.plans || Object.keys(feed.plans).length === 0) { section.hidden = true; return; }
+  section.hidden = false;
+  const keys = APPSTORE_ORDER.filter(k => feed.plans[k]).concat(Object.keys(feed.plans).filter(k => !APPSTORE_ORDER.includes(k)));
+  document.getElementById("appstoreRows").innerHTML = keys.map(k => {
+    const v = feed.plans[k];
+    const per = v.period === "P1Y" ? t("labels.per_year") : t("labels.per_month");
+    return `<tr><td><strong>${v.source_url ? `<a href="${esc(v.source_url)}" target="_blank" rel="noopener">${esc(v.plan)} ↗</a>` : esc(v.plan)}</strong></td><td>${esc(v.country)}</td><td>${esc(v.local)}${esc(per)}</td><td>$${Number(v.usd).toFixed(2)}</td><td>${esc(v.regions)}</td></tr>`;
+  }).join("");
+  const date = (feed.checked_at || "").slice(0, 10);
+  document.getElementById("appstoreNote").textContent = t("appstore_note").replace("{date}", date);
+}
+function renderAll() { renderDeals(); renderPlans(); renderCountries(); renderAppStore(); }
 function markSwitcher() {
   document.querySelectorAll("#langSwitch button").forEach(b => {
     b.setAttribute("aria-pressed", b.getAttribute("data-lang") === LANG ? "true" : "false");

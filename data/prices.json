@@ -488,5 +488,210 @@
         "url": "https://www.microsoft.com/en-us/microsoft-365/premium"
       }
     ]
+  },
+  "appstore_cheapest": {
+    "checked_at": "2026-12-15T12:17:59.880Z",
+    "source": "appstoreprice.org",
+    "source_note": "Apple App Store in-app prices, cheapest region per plan, via appstoreprice.org daily summaries. Not web prices; buying needs an Apple ID and payment method from that region.",
+    "plans": {
+      "chatgpt_plus_monthly": {
+        "plan": "ChatGPT Plus",
+        "period": "P1M",
+        "country": "Philippines",
+        "country_code": "PH",
+        "local": "PHP 999",
+        "usd": 15.57,
+        "regions": 32,
+        "price_unchanged_since": "2026-06-11",
+        "source_url": "https://appstoreprice.org/en/apps/6448311069"
+      },
+      "chatgpt_go_monthly": {
+        "plan": "ChatGPT Go",
+        "period": "P1M",
+        "country": "Indonesia",
+        "country_code": "ID",
+        "local": "IDR 75,000",
+        "usd": 4.07,
+        "regions": 32,
+        "price_unchanged_since": "2026-06-05",
+        "source_url": "https://appstoreprice.org/en/apps/6448311069"
+      },
+      "chatgpt_pro200_monthly": {
+        "plan": "ChatGPT Pro 200",
+        "period": "P1M",
+        "country": "Philippines",
+        "country_code": "PH",
+        "local": "PHP 9,990",
+        "usd": 155.72,
+        "regions": 32,
+        "price_unchanged_since": "2026-06-11",
+        "source_url": "https://appstoreprice.org/en/apps/6448311069"
+      },
+      "chatgpt_pro100_monthly": {
+        "plan": "ChatGPT Pro 100",
+        "period": "P1M",
+        "country": "Brazil",
+        "country_code": "BR",
+        "local": "BRL 524.9",
+        "usd": 91.08,
+        "regions": 32,
+        "price_unchanged_since": "2026-06-05",
+        "source_url": "https://appstoreprice.org/en/apps/6448311069"
+      },
+      "chatgpt_pro500_monthly": {
+        "plan": "ChatGPT Pro 500",
+        "period": "P1M",
+        "country": "Brazil",
+        "country_code": "BR",
+        "local": "BRL 2,599.9",
+        "usd": 451.15,
+        "regions": 32,
+        "price_unchanged_since": "2026-09-30",
+        "source_url": "https://appstoreprice.org/en/apps/6448311069"
+      },
+      "chatgpt_plus_yearly": {
+        "plan": "ChatGPT Plus",
+        "period": "P1Y",
+        "country": "Philippines",
+        "country_code": "PH",
+        "local": "PHP 9,990",
+        "usd": 155.72,
+        "regions": 32,
+        "price_unchanged_since": "2026-06-11",
+        "source_url": "https://appstoreprice.org/en/apps/6448311069"
+      },
+      "claude_pro_monthly": {
+        "plan": "Claude Pro - Monthly",
+        "period": "P1M",
+        "country": "Pakistan",
+        "country_code": "PK",
+        "local": "PKR 4,900",
+        "usd": 17.7,
+        "regions": 32,
+        "price_unchanged_since": "2026-06-29",
+        "source_url": "https://appstoreprice.org/en/apps/6473753684"
+      },
+      "claude_max_monthly": {
+        "plan": "Claude Max - Monthly",
+        "period": "P1M",
+        "country": "Indonesia",
+        "country_code": "ID",
+        "local": "IDR 1,999,000",
+        "usd": 108.44,
+        "regions": 32,
+        "price_unchanged_since": "2026-06-30",
+        "source_url": "https://appstoreprice.org/en/apps/6473753684"
+      },
+      "claude_ultra_monthly": {
+        "plan": "Claude Ultra - Monthly",
+        "period": "P1M",
+        "country": "Indonesia",
+        "country_code": "ID",
+        "local": "IDR 3,999,000",
+        "usd": 216.93,
+        "regions": 32,
+        "price_unchanged_since": "2026-06-29",
+        "source_url": "https://appstoreprice.org/en/apps/6473753684"
+      },
+      "claude_pro_yearly": {
+        "plan": "Claude Pro - Annual",
+        "period": "P1Y",
+        "country": "Egypt",
+        "country_code": "EG",
+        "local": "EGP 9,999.99",
+        "usd": 184.31,
+        "regions": 32,
+        "price_unchanged_since": "2026-07-21",
+        "source_url": "https://appstoreprice.org/en/apps/6473753684"
+      },
+      "google_ai_pro_monthly": {
+        "plan": "Google AI Pro (5 TB)",
+        "period": "P1M",
+        "country": "Brazil",
+        "country_code": "BR",
+        "local": "BRL 96.9",
+        "usd": 16.81,
+        "regions": 33,
+        "price_unchanged_since": "2026-12-04",
+        "source_url": "https://appstoreprice.org/en/apps/6477489729"
+      },
+      "google_ai_plus_monthly": {
+        "plan": "Google AI Plus (400 GB)",
+        "period": "P1M",
+        "country": "Brazil",
+        "country_code": "BR",
+        "local": "BRL 24.99",
+        "usd": 4.34,
+        "regions": 33,
+        "price_unchanged_since": "2026-12-04",
+        "source_url": "https://appstoreprice.org/en/apps/6477489729"
+      },
+      "google_ai_ultra_monthly": {
+        "plan": "Google AI Ultra (30 TB)",
+        "period": "P1M",
+        "country": "Brazil",
+        "country_code": "BR",
+        "local": "BRL 999.9",
+        "usd": 173.51,
+        "regions": 33,
+        "price_unchanged_since": "2026-12-04",
+        "source_url": "https://appstoreprice.org/en/apps/6477489729"
+      },
+      "google_ai_plus_yearly": {
+        "plan": "Google AI Plus (400 GB)",
+        "period": "P1Y",
+        "country": "Brazil",
+        "country_code": "BR",
+        "local": "BRL 244.9",
+        "usd": 42.5,
+        "regions": 33,
+        "price_unchanged_since": "2026-12-04",
+        "source_url": "https://appstoreprice.org/en/apps/6477489729"
+      },
+      "google_ai_pro_yearly": {
+        "plan": "Google AI Pro (5 TB)",
+        "period": "P1Y",
+        "country": "Brazil",
+        "country_code": "BR",
+        "local": "BRL 969.9",
+        "usd": 168.3,
+        "regions": 33,
+        "price_unchanged_since": "2026-12-04",
+        "source_url": "https://appstoreprice.org/en/apps/6477489729"
+      },
+      "perplexity_pro_monthly": {
+        "plan": "Perplexity Pro",
+        "period": "P1M",
+        "country": "Canada",
+        "country_code": "CA",
+        "local": "CAD 25",
+        "usd": 17.33,
+        "regions": 34,
+        "price_unchanged_since": "2026-09-24",
+        "source_url": "https://appstoreprice.org/en/apps/1668000334"
+      },
+      "perplexity_max_monthly": {
+        "plan": "Perplexity Max",
+        "period": "P1M",
+        "country": "Canada",
+        "country_code": "CA",
+        "local": "CAD 249",
+        "usd": 172.63,
+        "regions": 34,
+        "price_unchanged_since": "2026-09-25",
+        "source_url": "https://appstoreprice.org/en/apps/1668000334"
+      },
+      "perplexity_pro_yearly": {
+        "plan": "Perplexity Pro",
+        "period": "P1Y",
+        "country": "Canada",
+        "country_code": "CA",
+        "local": "CAD 249",
+        "usd": 172.63,
+        "regions": 34,
+        "price_unchanged_since": "2026-09-24",
+        "source_url": "https://appstoreprice.org/en/apps/1668000334"
+      }
+    }
   }
 }
