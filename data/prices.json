@@ -349,7 +349,7 @@
   ],
   "meta": {
     "currency_note": "Local prices are list prices as of 23-24 Nov 2026. USD figures are tracker conversions on those dates and drift with FX; local-currency amounts are the stable facts.",
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "rules": "Price follows account/payment country, not IP. A foreign Visa does not unlock another country's price. VPN + mismatched billing risks suspension. Do not present a coupon-site claim as live without verifying on the provider's own page.",
     "site": "AI Plan Price Monitor",
     "sources": {
@@ -490,7 +490,7 @@
     ]
   },
   "appstore_cheapest": {
-    "checked_at": "2026-12-16T07:44:22.886Z",
+    "checked_at": "2026-12-17T20:40:10.977Z",
     "source": "appstoreprice.org",
     "source_note": "Apple App Store in-app prices, cheapest region per plan, via appstoreprice.org daily summaries. Not web prices; buying needs an Apple ID and payment method from that region.",
     "plans": {
@@ -566,7 +566,7 @@
         "country": "Pakistan",
         "country_code": "PK",
         "local": "PKR 4,900",
-        "usd": 17.7,
+        "usd": 17.74,
         "regions": 32,
         "price_unchanged_since": "2026-06-29",
         "source_url": "https://appstoreprice.org/en/apps/6473753684"
@@ -577,7 +577,7 @@
         "country": "Indonesia",
         "country_code": "ID",
         "local": "IDR 1,999,000",
-        "usd": 108.45,
+        "usd": 108.69,
         "regions": 32,
         "price_unchanged_since": "2026-06-30",
         "source_url": "https://appstoreprice.org/en/apps/6473753684"
@@ -588,7 +588,7 @@
         "country": "Indonesia",
         "country_code": "ID",
         "local": "IDR 3,999,000",
-        "usd": 216.95,
+        "usd": 217.43,
         "regions": 32,
         "price_unchanged_since": "2026-06-29",
         "source_url": "https://appstoreprice.org/en/apps/6473753684"
@@ -599,7 +599,7 @@
         "country": "Egypt",
         "country_code": "EG",
         "local": "EGP 9,999.99",
-        "usd": 184.35,
+        "usd": 184.5,
         "regions": 32,
         "price_unchanged_since": "2026-07-21",
         "source_url": "https://appstoreprice.org/en/apps/6473753684"
@@ -610,7 +610,7 @@
         "country": "Brazil",
         "country_code": "BR",
         "local": "BRL 96.9",
-        "usd": 16.76,
+        "usd": 16.81,
         "regions": 33,
         "price_unchanged_since": "2026-12-04",
         "source_url": "https://appstoreprice.org/en/apps/6477489729"
@@ -621,7 +621,7 @@
         "country": "Brazil",
         "country_code": "BR",
         "local": "BRL 24.99",
-        "usd": 4.32,
+        "usd": 4.33,
         "regions": 33,
         "price_unchanged_since": "2026-12-04",
         "source_url": "https://appstoreprice.org/en/apps/6477489729"
@@ -632,7 +632,7 @@
         "country": "Brazil",
         "country_code": "BR",
         "local": "BRL 999.9",
-        "usd": 172.99,
+        "usd": 173.42,
         "regions": 33,
         "price_unchanged_since": "2026-12-04",
         "source_url": "https://appstoreprice.org/en/apps/6477489729"
@@ -643,7 +643,7 @@
         "country": "Brazil",
         "country_code": "BR",
         "local": "BRL 244.9",
-        "usd": 42.37,
+        "usd": 42.47,
         "regions": 33,
         "price_unchanged_since": "2026-12-04",
         "source_url": "https://appstoreprice.org/en/apps/6477489729"
@@ -654,7 +654,7 @@
         "country": "Brazil",
         "country_code": "BR",
         "local": "BRL 969.9",
-        "usd": 167.8,
+        "usd": 168.22,
         "regions": 33,
         "price_unchanged_since": "2026-12-04",
         "source_url": "https://appstoreprice.org/en/apps/6477489729"
@@ -665,7 +665,7 @@
         "country": "Canada",
         "country_code": "CA",
         "local": "CAD 25",
-        "usd": 17.33,
+        "usd": 17.28,
         "regions": 34,
         "price_unchanged_since": "2026-09-24",
         "source_url": "https://appstoreprice.org/en/apps/1668000334"
@@ -676,7 +676,7 @@
         "country": "Canada",
         "country_code": "CA",
         "local": "CAD 249",
-        "usd": 172.65,
+        "usd": 172.14,
         "regions": 34,
         "price_unchanged_since": "2026-09-25",
         "source_url": "https://appstoreprice.org/en/apps/1668000334"
@@ -687,7 +687,7 @@
         "country": "Canada",
         "country_code": "CA",
         "local": "CAD 249",
-        "usd": 172.65,
+        "usd": 172.14,
         "regions": 34,
         "price_unchanged_since": "2026-09-24",
         "source_url": "https://appstoreprice.org/en/apps/1668000334"
